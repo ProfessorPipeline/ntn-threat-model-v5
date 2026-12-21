@@ -1,0 +1,14 @@
+# C cross-review — candidate f15a5e54e16bd5bf, version4 @ df80f83
+
+Independent run by `agent:main:subagent:ad993f9d-6e28-4523-abc7-79d61db539dc`. Candidate read from a fresh isolated copy, unchanged changed-file bytes compared with working tree; local hash manifest `C/candidate/file-hashes.txt`. No source edits in this round. Used synthetic data exclusively, on loopback :40707.
+
+- **PASS · A / B meaning and identifiers (required walk).** Dashboard → C3 + Tampering → T-02 rendered only T-02, with F2 × I4 = 8 High, Low evidence confidence, Draft separately. Actual CSV and API match. Both architecture PNGs load; security alt and drawing retain C6 to C3/C4 through TB4; full-size and PNG link agree. F5 / Spoofing displays model N/A, reason, and human Pending separately. Credit/navigation IDs remain; baseline and candidate markup extract in `nav-labels.log`. Model, seed, proposal data and architecture files remain unchanged. No exhaustive literal comparison of all dynamic labels.
+- **PASS · Fresh counts.** 66 assessments: 29 linked / 22 No separate threat / 15 N/A; fresh 0/66 human, 0/9 scope, 0/10 threats, 0/17 uses, 0/10 pairs and 0/20 submissions. `api.log` was captured after first synthetic rating (hence one submission); independent fresh checks and Dashboard capture precede it.
+- **PASS · B independent review.** Two separate Chromium profiles: first rating locked, peer reason hidden before second submission, reasons revealed after pair, F 100% and I 0%, escalation through form. Duplicate API attempt returned 409. API edit reopened current scoring, clearing both current submissions and pair while export retained both rating entries and escalation. Trust-selector and export warning present. `rating.log`, `rating-*.png`, `revision.log`.
+- **PASS · D viewer data integrity.** Shipped files byte-identical; parsed payload matches fresh seed rebuild except generated per-record timestamps. No individual ratings, consensus or reviewer-history payload; all validation counts fresh. `offline-payload.log`. Offline visual/download cross-check not run by C in this round.
+- **PASS · Five commands.** 22 core tests, 13 review-pack tests, 13 setup checks, seed viewer build and loopback server launch. `checks-clean.log`. **BLOCKED · Docker** unavailable.
+- **FAIL · Existing threat Review sign-off carry-forward.** A substantive edit can retain a prior signature and reviewed status; no backend changes are in this candidate. See initial `findings-C.md` and `C/review-revision-repro.log`. Scoring revision invalidation above is distinct and works.
+
+Evidence under `/home/john/.openclaw/workspace/qa/C/candidate/`. Candidate preserves meaning/data on audited paths; outstanding baseline sign-off defect remains.
+
+Frozen manifest verification: all listed files matched the reviewed disposable copy; see `C/candidate/frozen-verification.log`.

@@ -1,0 +1,5 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+.bionic-backups export-ignore
+review_pack/web_updates export-ignore
+review_pack/data/web-patch-manifest.json export-ignore

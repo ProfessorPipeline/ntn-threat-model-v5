@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0D0E10">
+  <title>Dashboard · S1 Observatory</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230D0E10'/%3E%3Cg fill='none' stroke='%23D99038' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Cpath d='M16 3v26M3 16h26' stroke-width='1' stroke='%2369747E'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workspace</a>
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9"/><path d="M16 3v26M3 16h26"/><circle cx="16" cy="16" r="2" fill="currentColor"/></svg>
+      <span>Observatory<small>NTN THREAT MODEL</small></span>
+    </a>
+    <nav aria-label="Workspace" id="site-nav">
+      <div class="sidebar-label">Workspace</div>
+      <a href="#dashboard" data-page="dashboard">Dashboard</a>
+      <a href="#catalogue" data-page="catalogue">Threat catalogue</a>
+      <a href="#architecture" data-page="architecture">Architecture</a>
+      <a href="#method" data-page="method">Ranking method</a>
+      <div class="sidebar-label">Validation</div>
+      <a href="#coverage" data-page="coverage">STRIDE coverage</a>
+      <a href="#consistency" data-page="consistency">Independent scoring</a>
+      <a href="#sources" data-page="sources">Sources</a>
+      <div class="sidebar-label">Beyond S1</div>
+      <a href="#6g" data-page="6g">6G transition</a>
+      <a href="#applications" data-page="applications">Extensibility &amp; Other NTN Applications</a>
+    </nav>
+    <div class="sidebar-foot">D7086E · Luleå University of Technology<br>John N. Saal · Marius C. Untaru</div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span aria-hidden="true" class="menu-bars"></span>Menu<span class="menu-current" id="menu-current"></span></button>
+      <span class="crumb"><a href="#dashboard">S1 · Rural access</a><span aria-hidden="true">/</span><strong id="page-name">Dashboard</strong></span>
+      <div class="topbar-end"><span class="local-status">Local workspace</span><a class="button small" href="/api/database.sqlite3" download>Save database</a></div>
+    </header>
+    <main id="main" tabindex="-1"><div class="loading">Opening the local workspace…</div></main>
+    <footer class="workspace-foot">S1 · 5G NTN baseline for 6G discussion · Model only, no live measurements</footer>
+  </div>
+  <dialog id="editor" aria-labelledby="modal-title"><div id="dialog-content"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

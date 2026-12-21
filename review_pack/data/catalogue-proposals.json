@@ -1,0 +1,954 @@
+{
+  "prepared_by": "AI-assisted revision for joint review. No student sign-off.",
+  "references": [
+    {
+      "id": "R1",
+      "citation": "3GPP TS 33.501 v18.5.0 (Release 18). Security architecture and procedures for 5G System. ETSI TS 133 501 V18.5.0, May 2024.",
+      "kind": "Technical standard",
+      "doi": "",
+      "note": "Requirements for authentication, gNB configuration and interface protection. Check the cited clauses against this edition. The gateway policy is an S1 proposal. https://www.etsi.org/deliver/etsi_ts/133500_133599/133501/18.05.00_60/ts_133501v180500p.pdf"
+    },
+    {
+      "id": "R2",
+      "citation": "3GPP TR 38.821 v16.2.0 (Release 16). Solutions for NR to support Non-Terrestrial Networks (NTN).",
+      "kind": "Technical report",
+      "doi": "",
+      "note": "Architecture background. Confirm the full report section before attributing the relay design to it. The S1 diagram follows P2, Figure A. https://portal.etsi.org/webapp/workprogram/Report_WorkItem.asp?WKI_ID=68417"
+    },
+    {
+      "id": "R3",
+      "citation": "J. Pavur, D. Moser, M. Strohmeier, V. Lenders and I. Martinovic. A Tale of Sea and Sky: On the Security of Maritime VSAT Communications. IEEE Symposium on Security and Privacy, 2020.",
+      "kind": "Research paper",
+      "doi": "10.1109/SP40000.2020.00056",
+      "note": "Low-cost equipment enabled maritime VSAT traffic interception. T-03 uses only that comparison. S1 receiver capability and cost remain open. https://www.cs.ox.ac.uk/files/11922/Pavur%20et%20al%20A%20tale%20of%20sea%20and%20sky.pdf"
+    },
+    {
+      "id": "R4",
+      "citation": "A. Shostack. Threat Modeling: Designing for Security. Wiley, 2014.",
+      "kind": "Book",
+      "doi": "",
+      "note": "General method background. Check the relevant edition and pages before quoting a specific rule. https://www.wiley.com/en-us/Threat%2BModeling%3A%2BDesigning%2Bfor%2BSecurity-p-9781118809990"
+    },
+    {
+      "id": "R5",
+      "citation": "S. Ansong, W. Rankothge, S. Sadeghi, H. Mohammadian, F. Bin Rashid, A. Ghorbani. 'Role of cybersecurity for a secure global communication eco-system: A comprehensive cyber risk assessment for satellite communications.' Computers & Security, vol. 149, article 104156, February 2025.",
+      "kind": "Research paper",
+      "doi": "10.1016/j.cose.2024.104156",
+      "note": "Satellite risk assessment background. The project uses its own four-level matrix. Check the original paper before comparing scales. https://doi.org/10.1016/j.cose.2024.104156"
+    },
+    {
+      "id": "R6",
+      "citation": "E. K. Frøseth, G. Kavallieratos and S. Katsikas. Threat Modeling in Satellite Communications for Maritime Operations. ESORICS 2024 International Workshops, Springer, 2025.",
+      "kind": "Threat-modeling study",
+      "doi": "10.1007/978-3-031-82349-7_26",
+      "note": "Maritime threat-modeling study. Used for method only. The S1 management scenarios and their ratings are project assumptions. https://doi.org/10.1007/978-3-031-82349-7_26"
+    },
+    {
+      "id": "R7",
+      "citation": "J. Suomalainen, I. Ahmad, A. Shajan, T. Savunen. 'Cybersecurity for tactical 6G networks: Threats, architecture, and intelligence.' Future Generation Computer Systems, vol. 162, article 107500, January 2025.",
+      "kind": "Research paper",
+      "doi": "10.1016/j.future.2024.107500",
+      "note": "Structured expert judgment and tactical 6G background. The S1 exercise uses two independent raters. Check specific technology claims separately. https://doi.org/10.1016/j.future.2024.107500"
+    },
+    {
+      "id": "R8",
+      "citation": "NIST SP 800-53 Rev. 5. Security and Privacy Controls for Information Systems and Organizations. Control catalog release 5.2.0.",
+      "kind": "Security control catalog",
+      "doi": "10.6028/NIST.SP.800-53r5",
+      "note": "Candidate controls only. Check each ID and enhancement against the pinned catalog. S1 deployment and effectiveness have not been tested. https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+    },
+    {
+      "id": "R9",
+      "citation": "MITRE ATT&CK. Version 18 archive.",
+      "kind": "Threat taxonomy",
+      "doi": "",
+      "note": "Optional terminology reference. This project has no validated ATT&CK technique mapping. https://attack.mitre.org/versions/v18/"
+    },
+    {
+      "id": "R10",
+      "citation": "ENISA. Space Threat Landscape 2025. March 2025.",
+      "kind": "Threat landscape report",
+      "doi": "",
+      "note": "Commercial satellite lifecycle background. Verify any specific ranking or control count before use. https://www.enisa.europa.eu/publications/enisa-space-threat-landscape-2025"
+    },
+    {
+      "id": "R11",
+      "citation": "ENISA. Low Earth Orbit (LEO) SATCOM Cybersecurity Assessment. February 2024.",
+      "kind": "Sector assessment",
+      "doi": "",
+      "note": "LEO sector background. Check the relevant report pages before attributing incidents or priorities to this report. https://www.enisa.europa.eu/publications/low-earth-orbit-leo-satcom-cybersecurity-assessment"
+    },
+    {
+      "id": "R12",
+      "citation": "3GPP TS 38.101-5 v17.16.0 (Release 17). NR satellite access radio frequency and performance requirements for user equipment.",
+      "kind": "Technical standard",
+      "doi": "",
+      "note": "Radio requirements for user equipment. S1 does not specify a receiver model, band or measured performance. https://www.etsi.org/deliver/etsi_ts/138100_138199/13810105/17.16.00_60/ts_13810105v171600p.pdf"
+    },
+    {
+      "id": "R13",
+      "citation": "Microsoft. Microsoft Threat Modeling Tool. Microsoft Learn.",
+      "kind": "Tool documentation",
+      "doi": "",
+      "note": "Optional method background. The worksheet applies the project’s own scope rules. No tool run or cross-check is claimed. https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool"
+    },
+    {
+      "id": "P1",
+      "citation": "Supplied Project Plan — Threat Modeling Tool for 6G NTN. D7086E. 11 pages.",
+      "kind": "Project document",
+      "doi": "",
+      "note": "Provided by the user. Requirements and provenance only. Not independent evidence for a real attack."
+    },
+    {
+      "id": "P2",
+      "citation": "Supplied Mid-Seminar Progress Update v3. 16 October 2026. 2 pages.",
+      "kind": "Project document",
+      "doi": "",
+      "note": "Provided by the user. Requirements and provenance only. Not independent evidence for a real attack."
+    },
+    {
+      "id": "P3",
+      "citation": "Supplied Project Team Charter — Threat Modeling Tool for 6G NTN. 3 pages.",
+      "kind": "Project document",
+      "doi": "",
+      "note": "Provided by the user. Requirements and provenance only. Not independent evidence for a real attack."
+    },
+    {
+      "id": "E1",
+      "citation": "Email thread between the team and the supervisor. Supervisor feedback on the prototype build, and the joint response describing the review work planned for this update.",
+      "kind": "Supplied email",
+      "doi": "",
+      "note": "Project requirements and supervisor guidance on the adapted matrix and seminar. No technical validation."
+    }
+  ],
+  "threats": [
+    {
+      "id": "T-01",
+      "scenario": "S1",
+      "title": "Spoofed pre-authentication access signalling",
+      "stride": "Spoofing",
+      "description": "A device accepts a false access signal before a protected session starts. Nearby users may have trouble connecting.",
+      "actor": "External actor with suitable transmitting equipment and protocol knowledge.",
+      "conditions": "Local radio access, specialist equipment and an assumed fault in how the device handles early signalling.",
+      "controls": "Authentication and signalling integrity protect established sessions.",
+      "consequence": "Repeated connection failures for several nearby users. Their keys remain private.",
+      "components": [
+        "C1",
+        "C2"
+      ],
+      "assets": [
+        "A2",
+        "A3"
+      ],
+      "flows": [
+        "F1"
+      ],
+      "boundaries": [
+        "TB1"
+      ],
+      "feasibility": 2,
+      "impact": 3,
+      "feasibility_reason": "Reaching the local radio environment, acquiring a specialist transmitter and understanding the access protocol are all necessary. The model assumes an early handling fault.",
+      "impact_reason": "Several nearby users cannot connect, which drives I3. The false signal and interruption are temporary. Established sessions and keys remain protected.",
+      "confidence": "Low",
+      "confidence_reason": "The early handling fault and number of affected users have not been measured.",
+      "evidence": [
+        {
+          "reference_id": "R1",
+          "basis": "Context",
+          "locator": "v18.5.0 clause 5.1.2; printed p.30 / PDF p.31; clause 5.3.3; printed p.33 / PDF p.34",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "Authentication and signalling-protection context. The source does not establish the hypothesized pre-authentication exploit.",
+          "supports": "Mitigation"
+        },
+        {
+          "reference_id": null,
+          "basis": "Assumption",
+          "locator": "",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "The early handling fault and shared disruption are S1 assumptions.",
+          "supports": "Threat"
+        }
+      ],
+      "mitigations": [
+        {
+          "text": "Apply primary authentication and the required signalling integrity checks. Review handling of unprotected access messages.",
+          "reference_id": "R1",
+          "note": "Clauses 5.1.2 and 5.3.3. The standard supports authentication and integrity controls. It does not say that every access request is digitally signed. Exact pre-authentication mitigation remains implementation-dependent.",
+          "supports": "Mitigation"
+        }
+      ],
+      "review_status": "Draft",
+      "reviewer": "",
+      "review_date": "",
+      "origin": "Project update v3, page 1. Revised proposal for joint review.",
+      "limitations": "Conditional S1 scenario. The priority depends on the assumptions above.",
+      "impact_rule": "Highest supported level",
+      "impact_dimensions": {
+        "confidentiality": "Minimal",
+        "integrity": "Limited",
+        "availability": "Limited",
+        "users": "Major",
+        "recovery": "Limited"
+      },
+      "maritime_mapping": ""
+    },
+    {
+      "id": "T-02",
+      "scenario": "S1",
+      "title": "NTN gateway tampering",
+      "stride": "Tampering",
+      "description": "An insider or attacker with write-capable ground administration access changes gateway or gNB configuration through F5. The altered configuration affects the ground transport service.",
+      "actor": "Insider or external actor seeking configuration access.",
+      "conditions": "The actor must gain write access. Independent approval is absent or fails.",
+      "controls": "Accounts require authentication. A backup can restore the configuration.",
+      "consequence": "Unauthorized changes put ground configuration under the actor’s control.",
+      "components": [
+        "C3",
+        "C4"
+      ],
+      "assets": [
+        "A4"
+      ],
+      "flows": [
+        "F3",
+        "F5"
+      ],
+      "boundaries": [
+        "TB4"
+      ],
+      "feasibility": 2,
+      "impact": 4,
+      "feasibility_reason": "Obtaining privileged write access on the management network is the main barrier, even for an insider. The model assumes no independent approval.",
+      "impact_reason": "An unauthorized write compromises ground configuration integrity, which sets I4. Backups allow rollback. No data disclosure or shared outage is assumed.",
+      "confidence": "Low",
+      "confidence_reason": "The gateway approval process and rollback arrangements are assumptions.",
+      "evidence": [
+        {
+          "reference_id": "R1",
+          "basis": "Context",
+          "locator": "v18.5.0 clause 5.3.4; printed p.34 / PDF p.35",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "Direct requirement context for authenticated and authorized gNB configuration. Applying an equivalent control to the modeled gateway is a project design choice.",
+          "supports": "Mitigation"
+        },
+        {
+          "reference_id": "R8",
+          "basis": "Context",
+          "locator": "Release 5.2.0 control IDs CM-3 and CM-5 plus SI-7",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "General support for change governance and integrity monitoring. These controls do not prove that this gateway is vulnerable.",
+          "supports": "Mitigation"
+        },
+        {
+          "reference_id": null,
+          "basis": "Assumption",
+          "locator": "",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "The actual gateway management software and its approval workflow are not known. Authorized configuration integrity can fail under the stated scenario.",
+          "supports": "Threat"
+        }
+      ],
+      "mitigations": [
+        {
+          "text": "Require approved changes and restrict configuration writes. Compare critical configuration against an authorized baseline and retain change records.",
+          "reference_id": "R8",
+          "note": "CM-3, CM-5 and SI-7 guide change approval, access restrictions and integrity checks. The gateway implementation needs review.",
+          "supports": "Mitigation"
+        },
+        {
+          "text": "Authenticate and authorize gNB management changes and protect the O&M channel.",
+          "reference_id": "R1",
+          "note": "Clause 5.3.4; printed p.34 / PDF p.35. The normative requirement applies to C4. Extension to C3 is a stated S1 control proposal.",
+          "supports": "Mitigation"
+        }
+      ],
+      "review_status": "Draft",
+      "reviewer": "",
+      "review_date": "",
+      "origin": "Project update v3, page 1. Revised proposal for joint review.",
+      "limitations": "Conditional S1 scenario. The priority depends on the assumptions above.",
+      "impact_rule": "Highest supported level",
+      "impact_dimensions": {
+        "confidentiality": "Minimal",
+        "integrity": "Severe",
+        "availability": "Minimal",
+        "users": "Minimal",
+        "recovery": "Limited"
+      },
+      "maritime_mapping": "R6 is a maritime threat-modeling study. In S1 we ask who can change A4 over F5 at TB4. Privileged access and missing approval are our assumptions."
+    },
+    {
+      "id": "T-03",
+      "scenario": "S1",
+      "title": "Satellite relay eavesdropping",
+      "stride": "Information Disclosure",
+      "description": "A passive receiver in the footprint observes radio traffic. The record concerns metadata rather than decryption of ciphertext.",
+      "actor": "Passive receiver in the satellite footprint.",
+      "conditions": "Radio access and specialist receiving capability for the selected signal. No decryption key is assumed available.",
+      "controls": "User-plane ciphering is assumed active.",
+      "consequence": "Limited metadata exposure. Ciphertext is not assumed to be decrypted.",
+      "components": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "assets": [
+        "A1"
+      ],
+      "flows": [
+        "F1",
+        "F2"
+      ],
+      "boundaries": [
+        "TB1",
+        "TB2"
+      ],
+      "feasibility": 2,
+      "impact": 2,
+      "feasibility_reason": "The observer must reach the footprint and obtain specialist reception capability for the selected NR signal. No privileged account or decryption is required.",
+      "impact_reason": "Only traffic patterns are exposed, so confidentiality sets I2. No content recovery, altered traffic or interruption is assumed.",
+      "confidence": "Low",
+      "confidence_reason": "The metadata visible on this signal and the receiver needed to read it remain unknown.",
+      "evidence": [
+        {
+          "reference_id": "R1",
+          "basis": "Context",
+          "locator": "v18.5.0 clause 5.3.2; printed p.33 / PDF p.34",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "The standard describes UE-to-gNB ciphering. Activation is policy-dependent. This record explicitly assumes ciphering is active.",
+          "supports": "Mitigation"
+        },
+        {
+          "reference_id": "R3",
+          "basis": "Context",
+          "locator": "Sections III.B and IV.A; author PDF pp.3–4",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "Maritime VSAT traffic interception using low-cost equipment motivates the comparison only.",
+          "supports": "Method"
+        },
+        {
+          "reference_id": null,
+          "basis": "Assumption",
+          "locator": "",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "Which metadata the selected NR receiver can recover is not established. The proposed impact is limited to observable patterns.",
+          "supports": "Threat"
+        }
+      ],
+      "mitigations": [
+        {
+          "text": "Keep applicable access ciphering enabled and use end-to-end protection for sensitive application data. Review metadata exposure separately.",
+          "reference_id": "R1",
+          "note": "Clause 5.3.2 covers access ciphering. End-to-end protection is an additional recommendation. Traffic patterns may still be visible.",
+          "supports": "Mitigation"
+        }
+      ],
+      "review_status": "Draft",
+      "reviewer": "",
+      "review_date": "",
+      "origin": "Project update v3, page 1. Revised proposal for joint review.",
+      "limitations": "Conditional S1 scenario. The priority depends on the assumptions above.",
+      "impact_rule": "Highest supported level",
+      "impact_dimensions": {
+        "confidentiality": "Limited",
+        "integrity": "Minimal",
+        "availability": "Minimal",
+        "users": "Minimal",
+        "recovery": "Minimal"
+      },
+      "maritime_mapping": "Pavur et al. (R3) document maritime VSAT traffic interception using low-cost equipment. A passive observer in radio coverage raises a similar confidentiality question for A1 on F1 and F2 across TB1 and TB2. S1 uses a transparent LEO relay and assumes active ciphering. Receiver cost and readable content do not carry over."
+    },
+    {
+      "id": "T-04",
+      "scenario": "S1",
+      "title": "5G Core interface DoS",
+      "stride": "Denial of Service",
+      "description": "Admitted traffic could overload the shared connection to the core.",
+      "actor": "Attacker with a path towards the core interfaces.",
+      "conditions": "The actor must gain an accepted route to the core. Capacity limits or traffic controls are assumed insufficient.",
+      "controls": "Peer protection and partial traffic policing are assumed. The candidate asks what happens when admitted traffic exceeds the selected service capacity.",
+      "consequence": "Disruption affecting several users of the shared service.",
+      "components": [
+        "C4",
+        "C5"
+      ],
+      "assets": [
+        "A3"
+      ],
+      "flows": [
+        "F4"
+      ],
+      "boundaries": [
+        "TB3"
+      ],
+      "feasibility": 2,
+      "impact": 3,
+      "feasibility_reason": "The actor must gain access to an accepted core-facing route. The model also assumes that traffic controls do not protect the shared capacity.",
+      "impact_reason": "Temporary service loss affects several users, so availability and user reach set I3. The service recovers without lasting data changes.",
+      "confidence": "Low",
+      "confidence_reason": "No capacity, policing or recovery measurements are available.",
+      "evidence": [
+        {
+          "reference_id": "R1",
+          "basis": "Context",
+          "locator": "v18.5.0 clauses 9.2 and 9.3; printed p.156 / PDF p.157",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "Defines the selected N2 and N3 protection context. It does not establish a flood path or capacity threshold.",
+          "supports": "Mitigation"
+        },
+        {
+          "reference_id": "R8",
+          "basis": "Context",
+          "locator": "Release 5.2.0 control IDs SC-5 and SI-4",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "General support for traffic-related DoS controls and monitoring.",
+          "supports": "Mitigation"
+        },
+        {
+          "reference_id": null,
+          "basis": "Assumption",
+          "locator": "",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "The accepted traffic path and saturation condition are scenario hypotheses. No traffic-volume test was run.",
+          "supports": "Threat"
+        }
+      ],
+      "mitigations": [
+        {
+          "text": "Apply ingress traffic policing and monitor abnormal load at the relevant ground and core-facing interfaces.",
+          "reference_id": "R8",
+          "note": "SC-5; SI-4. Choose actual thresholds from the deployment. Protecting radio capacity and protecting core transport capacity are different tasks.",
+          "supports": "Mitigation"
+        }
+      ],
+      "review_status": "Draft",
+      "reviewer": "",
+      "review_date": "",
+      "origin": "Project update v3, page 1. Revised proposal for joint review.",
+      "limitations": "Conditional S1 scenario. The priority depends on the assumptions above.",
+      "impact_rule": "Highest supported level",
+      "impact_dimensions": {
+        "confidentiality": "Minimal",
+        "integrity": "Minimal",
+        "availability": "Major",
+        "users": "Major",
+        "recovery": "Limited"
+      },
+      "maritime_mapping": ""
+    },
+    {
+      "id": "T-05",
+      "scenario": "S1",
+      "title": "Administration repudiation",
+      "stride": "Repudiation",
+      "description": "A privileged operator denies changes or removes selected local administration records. The modeled consequence is a limited audit gap that temporarily disrupts change verification.",
+      "actor": "A privileged operator or an outsider seeking equivalent access.",
+      "conditions": "The actor needs permission to alter local change records at C6. No protected copy covers the affected period.",
+      "controls": "Only local administration logs are assumed.",
+      "consequence": "Temporary disruption of administrative investigation and change verification. Service loss and disclosure of sensitive configuration are not established by log loss alone.",
+      "components": [
+        "C3",
+        "C4",
+        "C6"
+      ],
+      "assets": [
+        "A5"
+      ],
+      "flows": [
+        "F5"
+      ],
+      "boundaries": [
+        "TB4"
+      ],
+      "feasibility": 2,
+      "impact": 2,
+      "feasibility_reason": "Obtaining rights to change the local audit history is a privileged step. The scenario also requires that no independent copy covers that period.",
+      "impact_reason": "A gap in log integrity temporarily delays verification. The local loss and reconciliation effort set I2. No subscriber disruption or disclosure follows.",
+      "confidence": "Low",
+      "confidence_reason": "Log permissions, retention and the effort to reconstruct the change are assumptions.",
+      "evidence": [
+        {
+          "reference_id": "R8",
+          "basis": "Context",
+          "locator": "Release 5.2.0 control IDs AU-9; AU-9(2); AU-9(3); AU-10; AU-12",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "Supports protecting action evidence and placing protected records outside the affected component. It does not quantify the S1 consequence.",
+          "supports": "Mitigation"
+        },
+        {
+          "reference_id": null,
+          "basis": "Assumption",
+          "locator": "",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "Only the selected local change-history interval is affected. Temporary administrative disruption is the consequence used for I2. Reassess if broader irreversible loss is part of the agreed scenario.",
+          "supports": "Threat"
+        }
+      ],
+      "mitigations": [
+        {
+          "text": "Keep protected remote audit copies with integrity protection and limit who can alter logging. Record attributable administrative actions.",
+          "reference_id": "R8",
+          "note": "AU-9; AU-9(2); AU-9(3); AU-10; AU-12. An append-only implementation or signed records may realize these aims. Neither was implemented or tested in the selected NTN system.",
+          "supports": "Mitigation"
+        }
+      ],
+      "review_status": "Draft",
+      "reviewer": "",
+      "review_date": "",
+      "origin": "Project update v3, page 1. Revised proposal for joint review.",
+      "limitations": "Conditional S1 scenario. The priority depends on the assumptions above.",
+      "impact_rule": "Highest supported level",
+      "impact_dimensions": {
+        "confidentiality": "Minimal",
+        "integrity": "Limited",
+        "availability": "Limited",
+        "users": "Minimal",
+        "recovery": "Limited"
+      },
+      "maritime_mapping": ""
+    },
+    {
+      "id": "T-06",
+      "scenario": "S1",
+      "title": "Jamming of the service radio link",
+      "stride": "Denial of Service",
+      "description": "Interference on the service radio link may disrupt the selected shared access service.",
+      "actor": "Attacker with access to the relevant radio environment.",
+      "conditions": "The actor must reach the local radio environment and obtain specialist equipment.",
+      "controls": "Protocol authentication and payload ciphering are assumed. No validated anti-jam waveform or diverse access path is assumed.",
+      "consequence": "The plan assumes disruption for several users sharing the affected service.",
+      "components": [
+        "C1",
+        "C2"
+      ],
+      "assets": [
+        "A3"
+      ],
+      "flows": [
+        "F1"
+      ],
+      "boundaries": [
+        "TB1"
+      ],
+      "feasibility": 2,
+      "impact": 3,
+      "feasibility_reason": "The actor must reach the relevant location and obtain specialist radio equipment. Ordinary access to the service alone is insufficient.",
+      "impact_reason": "Several users temporarily lose radio access, so availability and user reach set I3. No lasting outage, disclosure or alteration is assumed.",
+      "confidence": "Low",
+      "confidence_reason": "The affected area and service recovery have not been measured.",
+      "evidence": [
+        {
+          "reference_id": "R8",
+          "basis": "Context",
+          "locator": "Release 5.2.0 controls SC-40 and SC-40(1)",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "Identifies hostile wireless signal interference as a control concern. It does not quantify feasibility for this LEO radio profile.",
+          "supports": "Mitigation"
+        },
+        {
+          "reference_id": "P1",
+          "basis": "Context",
+          "locator": "Project plan pp.5–6",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "P1 supplies the original scenario and local-access assumptions.",
+          "supports": "Method"
+        },
+        {
+          "reference_id": null,
+          "basis": "Assumption",
+          "locator": "",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "Interference reaches nearby users of the modeled shared service. No operator-wide satellite outage is assumed.",
+          "supports": "Threat"
+        }
+      ],
+      "mitigations": [
+        {
+          "text": "Assess compatible interference protection and monitoring plus an alternate service path. Confirm any radio countermeasure against the actual NR profile.",
+          "reference_id": "R8",
+          "note": "SC-40; SC-40(1). The cited enhancement discusses anti-jam waveform protection. Ordinary user-payload encryption alone is not an anti-jamming result. Profile compatibility remains unverified.",
+          "supports": "Mitigation"
+        }
+      ],
+      "review_status": "Draft",
+      "reviewer": "",
+      "review_date": "",
+      "origin": "Project plan, pages 5-6. Renamed from the original T01 to avoid an ID collision. Revised proposal for joint review.",
+      "limitations": "Conditional S1 scenario. The priority depends on the assumptions above.",
+      "impact_rule": "Highest supported level",
+      "impact_dimensions": {
+        "confidentiality": "Minimal",
+        "integrity": "Minimal",
+        "availability": "Major",
+        "users": "Major",
+        "recovery": "Limited"
+      },
+      "maritime_mapping": ""
+    },
+    {
+      "id": "T-07",
+      "scenario": "S1",
+      "title": "Use of stolen administration credentials",
+      "stride": "Spoofing",
+      "description": "An outsider obtains a privileged password and uses the account to change ground configuration.",
+      "actor": "An outsider seeking access to ground administration.",
+      "conditions": "The actor must obtain the password for a write-capable account and separately reach the restricted administration interface.",
+      "controls": "Password checks and network restrictions apply. This case assumes no independent second factor.",
+      "consequence": "The actor can change protected ground configuration. Service interruption is possible.",
+      "components": [
+        "C3",
+        "C4",
+        "C6"
+      ],
+      "assets": [
+        "A3",
+        "A4",
+        "A5"
+      ],
+      "flows": [
+        "F5"
+      ],
+      "boundaries": [
+        "TB4"
+      ],
+      "feasibility": 2,
+      "impact": 4,
+      "feasibility_reason": "The actor must obtain a privileged password and reach the restricted management network. Neither is free. The absence of a second factor only affects the final sign-in.",
+      "impact_reason": "Exposure of a privileged secret is major. The resulting unauthorized control of configuration integrity sets I4. Recovery includes replacing the secret and checking changes. An outage is possible but excluded from this score.",
+      "confidence": "Low",
+      "confidence_reason": "Account privileges, management network access and the absence of a second factor need confirmation.",
+      "evidence": [
+        {
+          "reference_id": "R1",
+          "basis": "Context",
+          "locator": "v18.5.0 clause 5.3.4; printed p.34 / PDF p.35",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "Management authentication and authorization context for the gNB.",
+          "supports": "Mitigation"
+        },
+        {
+          "reference_id": "R8",
+          "basis": "Context",
+          "locator": "Release 5.2.0 control IDs IA-2(1); IA-5; AC-6",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "Supports stronger privileged authentication and credential handling. It does not prove credential theft has occurred.",
+          "supports": "Mitigation"
+        },
+        {
+          "reference_id": null,
+          "basis": "Assumption",
+          "locator": "",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "A write-capable account is compromised and the actor can reach F5. No second factor prevents replay in this scenario.",
+          "supports": "Threat"
+        }
+      ],
+      "mitigations": [
+        {
+          "text": "Use independent MFA for privileged accounts and revoke compromised authenticators. Limit each management identity to necessary permissions.",
+          "reference_id": "R8",
+          "note": "IA-2(1); IA-5; AC-6. Candidate design control only. No mitigation was deployed or tested in S1.",
+          "supports": "Mitigation"
+        }
+      ],
+      "review_status": "Draft",
+      "reviewer": "",
+      "review_date": "",
+      "origin": "Project plan, pages 5-6. Renamed from the original T02 to avoid an ID collision. Revised proposal for joint review.",
+      "limitations": "Conditional S1 scenario. The priority depends on the assumptions above.",
+      "impact_rule": "Highest supported level",
+      "impact_dimensions": {
+        "confidentiality": "Major",
+        "integrity": "Severe",
+        "availability": "Minimal",
+        "users": "Minimal",
+        "recovery": "Limited"
+      },
+      "maritime_mapping": "R6 provides a maritime threat-modeling method. The A4 identity, restricted F5 path and password-only sign-in at TB4 are S1 assumptions."
+    },
+    {
+      "id": "T-08",
+      "scenario": "S1",
+      "title": "Elevation from limited to full management privileges",
+      "stride": "Elevation of Privilege",
+      "description": "A valid limited management identity performs a configuration action outside its assigned permissions because an authorization check is missing or incorrect.",
+      "actor": "An actor seeking limited management access.",
+      "conditions": "The actor must obtain a limited account and reach F5. A permission check for one protected action is assumed to fail.",
+      "controls": "Account authentication and named roles exist. Per-action authorization is assumed defective for the selected action.",
+      "consequence": "The actor gains the ability to change protected ground administration configuration.",
+      "components": [
+        "C3",
+        "C4",
+        "C6"
+      ],
+      "assets": [
+        "A4",
+        "A5"
+      ],
+      "flows": [
+        "F5"
+      ],
+      "boundaries": [
+        "TB4"
+      ],
+      "feasibility": 2,
+      "impact": 4,
+      "feasibility_reason": "The actor must obtain a limited management identity and reach the restricted network. The model assumes an authorization error for a protected action.",
+      "impact_reason": "The actor gains unauthorized control over ground configuration. Integrity sets I4 even if the change can be reversed. No separate disclosure or outage is assumed.",
+      "confidence": "Low",
+      "confidence_reason": "No implementation or permissions test establishes the assumed authorization error.",
+      "review_status": "Draft",
+      "reviewer": "",
+      "review_date": "",
+      "origin": "New S1 candidate prepared 17 October 2026. Revised proposal for joint review.",
+      "limitations": "Conditional S1 scenario. The priority depends on the assumptions above.",
+      "evidence": [
+        {
+          "reference_id": "R1",
+          "basis": "Context",
+          "locator": "v18.5.0 clause 5.3.4; printed p.34 / PDF p.35",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "Configuration actions need authorization. A compliant check would block the proposed escalation.",
+          "supports": "Mitigation"
+        },
+        {
+          "reference_id": "R8",
+          "basis": "Context",
+          "locator": "Release 5.2.0 controls AC-3 and AC-6",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "Supports the separation between identifying an account and restricting its permissions.",
+          "supports": "Mitigation"
+        },
+        {
+          "reference_id": null,
+          "basis": "Assumption",
+          "locator": "",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "A specific per-action authorization defect is postulated. Its existence has not been demonstrated.",
+          "supports": "Threat"
+        }
+      ],
+      "mitigations": [
+        {
+          "text": "Enforce authorization for every management action and restrict each role to its required capabilities. Test denied operations as well as allowed ones.",
+          "reference_id": "R8",
+          "note": "AC-3; AC-6. Candidate design control only. No mitigation was deployed or tested in S1.",
+          "supports": "Mitigation"
+        }
+      ],
+      "impact_rule": "Highest supported level",
+      "impact_dimensions": {
+        "confidentiality": "Minimal",
+        "integrity": "Severe",
+        "availability": "Minimal",
+        "users": "Minimal",
+        "recovery": "Limited"
+      },
+      "maritime_mapping": ""
+    },
+    {
+      "id": "T-09",
+      "scenario": "S1",
+      "title": "Disclosure of unprotected administration traffic",
+      "stride": "Information Disclosure",
+      "description": "An on-path observer reads sensitive credentials or configuration when the F5 management channel lacks effective confidentiality.",
+      "actor": "An observer seeking access to the management network.",
+      "conditions": "Access to the management path plus an absent or failed protected channel. Properly functioning protected transport would prevent the stated content exposure.",
+      "controls": "Account checks work, but the management channel fails to keep its contents private.",
+      "consequence": "Sensitive configuration or management credentials are disclosed. Subsequent takeover is not counted as an already achieved consequence.",
+      "components": [
+        "C3",
+        "C4",
+        "C6"
+      ],
+      "assets": [
+        "A4"
+      ],
+      "flows": [
+        "F5"
+      ],
+      "boundaries": [
+        "TB4"
+      ],
+      "feasibility": 2,
+      "impact": 3,
+      "feasibility_reason": "The observer must reach a restricted management path. The model assumes channel protection fails. Reading exposed content alone would be easier.",
+      "impact_reason": "Disclosure of sensitive configuration or credentials sets confidentiality to I3. Recovery may require replacing a secret. No change of permissions, service loss or takeover is counted.",
+      "confidence": "Low",
+      "confidence_reason": "Channel settings, the observer’s access and the content exposed need confirmation.",
+      "review_status": "Draft",
+      "reviewer": "",
+      "review_date": "",
+      "origin": "New S1 candidate prepared 17 October 2026. Revised proposal for joint review.",
+      "limitations": "Conditional S1 scenario. The priority depends on the assumptions above.",
+      "evidence": [
+        {
+          "reference_id": "R1",
+          "basis": "Context",
+          "locator": "v18.5.0 clause 5.3.4; printed p.34 / PDF p.35",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "Protected gNB O&M communications are required. This is a failed-control scenario rather than a claim about a compliant deployment.",
+          "supports": "Mitigation"
+        },
+        {
+          "reference_id": "R8",
+          "basis": "Context",
+          "locator": "Release 5.2.0 control SC-8",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "Supports protection of data while it crosses a channel.",
+          "supports": "Mitigation"
+        },
+        {
+          "reference_id": null,
+          "basis": "Assumption",
+          "locator": "",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "F5 carries sensitive management content and its protection fails. No such failure was observed.",
+          "supports": "Threat"
+        }
+      ],
+      "mitigations": [
+        {
+          "text": "Protect the management channel with authenticated transport encryption and validate its peer identity and policy. Reject unprotected fallback.",
+          "reference_id": "R1",
+          "note": "Clause 5.3.4; printed p.34 / PDF p.35. The clause gives the gNB protection requirement. The equivalent gateway policy is an S1 proposal.",
+          "supports": "Mitigation"
+        }
+      ],
+      "impact_rule": "Highest supported level",
+      "impact_dimensions": {
+        "confidentiality": "Major",
+        "integrity": "Minimal",
+        "availability": "Minimal",
+        "users": "Minimal",
+        "recovery": "Limited"
+      },
+      "maritime_mapping": ""
+    },
+    {
+      "id": "T-10",
+      "scenario": "S1",
+      "title": "Tampering with N3 user-plane transport",
+      "stride": "Tampering",
+      "description": "An actor on the core-facing transport modifies admitted user-plane traffic when integrity protection on the selected N3 path is absent or ineffective.",
+      "actor": "An actor seeking control of the ground path to the core.",
+      "conditions": "An on-path position and failed transport-integrity enforcement. With effective protected N3 transport the proposed modification would be rejected.",
+      "controls": "The endpoints recognize each other. This case assumes transport integrity checks fail.",
+      "consequence": "Traffic integrity is lost for several users assumed to share the selected S1 core-facing path. Full core internals remain outside the model.",
+      "components": [
+        "C4",
+        "C5"
+      ],
+      "assets": [
+        "A1"
+      ],
+      "flows": [
+        "F4"
+      ],
+      "boundaries": [
+        "TB3"
+      ],
+      "feasibility": 2,
+      "impact": 3,
+      "feasibility_reason": "The actor must obtain a position with control over restricted core transport. The model also assumes that integrity protection fails.",
+      "impact_reason": "Modified user traffic affects several users, so integrity and user reach set I3. The model allows local correction and assumes no disclosure or sustained outage.",
+      "confidence": "Low",
+      "confidence_reason": "The transport policy, integrity failure and number of affected users remain assumptions.",
+      "review_status": "Draft",
+      "reviewer": "",
+      "review_date": "",
+      "origin": "New S1 candidate prepared 17 October 2026. Revised proposal for joint review.",
+      "limitations": "Conditional S1 scenario. The priority depends on the assumptions above.",
+      "evidence": [
+        {
+          "reference_id": "R1",
+          "basis": "Context",
+          "locator": "v18.5.0 clauses 9.1.2 and 9.3; printed pp.155–156 / PDF pp.156–157",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "Documents N3 transport protection and the implementation profile. The source does not claim the selected deployment has failed protection.",
+          "supports": "Mitigation"
+        },
+        {
+          "reference_id": null,
+          "basis": "Assumption",
+          "locator": "",
+          "checked": false,
+          "checked_by": "",
+          "checked_date": "",
+          "note": "The attacker has the stated position and protected transport does not enforce integrity. Several users share the affected path. These are control-failure and shared-service assumptions.",
+          "supports": "Threat"
+        }
+      ],
+      "mitigations": [
+        {
+          "text": "Apply the selected N3 protection policy and verify integrity and replay rejection. Use the required IPsec/IKE profile where cryptographic transport protection is selected.",
+          "reference_id": "R1",
+          "note": "Clauses 9.1.2 and 9.3 cover N3 protection. Check the operator policy and physical safeguards before assessing the link.",
+          "supports": "Mitigation"
+        }
+      ],
+      "impact_rule": "Highest supported level",
+      "impact_dimensions": {
+        "confidentiality": "Minimal",
+        "integrity": "Major",
+        "availability": "Minimal",
+        "users": "Major",
+        "recovery": "Limited"
+      },
+      "maritime_mapping": ""
+    }
+  ]
+}

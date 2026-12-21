@@ -1,0 +1,80 @@
+{
+  "caller_label": "Buildcheck",
+  "executed_at": "2026-12-14T22:10:23.475423+00:00",
+  "operating_system": "Windows",
+  "python_version": "3.13.7",
+  "automated_software_checks_passed": true,
+  "checks": [
+    {
+      "check": "Python version",
+      "passed": true,
+      "detail": "3.13.7"
+    },
+    {
+      "check": "Core starts",
+      "passed": true,
+      "detail": "Entry point launched on a local temporary port"
+    },
+    {
+      "check": "Core LLM dependency",
+      "passed": true,
+      "detail": "Health endpoint reports no LLM requirement"
+    },
+    {
+      "check": "S1 model",
+      "passed": true,
+      "detail": "6 components / 5 flow groups / 4 boundaries"
+    },
+    {
+      "check": "Review catalogue size",
+      "passed": true,
+      "detail": "10 candidates"
+    },
+    {
+      "check": "Combined filters",
+      "passed": true,
+      "detail": "C3 + Tampering matches the stored mappings"
+    },
+    {
+      "check": "Selected CSV",
+      "passed": true,
+      "detail": "Exported IDs match the API selection"
+    },
+    {
+      "check": "CSV reasons and values",
+      "passed": true,
+      "detail": "Stored scores and reasons are preserved"
+    },
+    {
+      "check": "Score products",
+      "passed": true,
+      "detail": "F \u00d7 I matches every scored record"
+    },
+    {
+      "check": "Worksheet structure",
+      "passed": true,
+      "detail": "66 cells and 9 asset/boundary review slots"
+    },
+    {
+      "check": "Validation counts",
+      "passed": true,
+      "detail": "Dashboard counts match the catalogue and worksheet"
+    },
+    {
+      "check": "Offline snapshot file",
+      "passed": true,
+      "detail": "File exists. Browser opening is still a manual check"
+    },
+    {
+      "check": "Backup endpoint",
+      "passed": true,
+      "detail": "A consistent SQLite backup is available"
+    }
+  ],
+  "manual_checks": {
+    "wifi_disconnected": "Pending student test",
+    "offline_viewer_opened_in_browser": "Pending student test",
+    "backup_video_played": "Pending student test"
+  },
+  "scope": "Local software checks only. Not an NTN attack experiment or independent scoring result. Caller label is self-declared."
+}

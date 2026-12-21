@@ -1,0 +1,13 @@
+__pycache__
+*.pyc
+.git
+data/*.sqlite3*
+.bionic-backups
+backups
+review_pack/results
+review_pack/web_updates
+review_pack/data/web-patch-manifest.json
+docs/*.mp4
+evidence
+tests
+tmp

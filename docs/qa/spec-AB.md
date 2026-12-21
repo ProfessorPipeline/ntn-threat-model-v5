@@ -1,0 +1,27 @@
+# Spec A<->B (owner: A). Selectors/tokens/states. B: keep existing data-action hooks and ids; ADD only what is listed.
+Tokens (style.css :root): --canvas #0D0E10 --rail #121417 --panel #16181C --hover #1B1E23 --rule #262A31 --rule-2 #363B44 --edge #69747E
+--text #E6E8EB --text-2 #9BA1A8 --meta #87919B --faint #686F78 --amber #D99038 --amber-tint rgba(217,144,56,.10) --green #4F9D7A --red #C95248 --red-text #E7897F
+Fonts: IBM Plex Sans local (web/fonts), mono = Consolas/ui-monospace fallback (Plex Mono not available offline here; disclosed).
+Shell: aside.sidebar (232px), nav groups unchanged; a[aria-current] gets 2px amber rule. Mobile (<=800px): A adds in index.html
+  `<button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>` in the topbar; nav gets id="site-nav".
+  A's CSS shows nav as a dialog-like panel when body has class `menu-open`. B's JS: toggle body.menu-open + aria-expanded, Escape closes and
+  returns focus to #menu-toggle, selecting a link closes. Menu button label shows current page name in #menu-current (B updates in navigate()).
+Classes B should use (A styles them; unknown classes fall back to plain):
+ - Page head: .page-heading h1 + p + .actions (existing).  Section label: .eyebrow. Panels: .panel (flat, no radius, shared rules) .panel-head .panel-foot.
+ - Dashboard: .service-path (ol of a.path-node[data-c=C1..C5], clickable -> #architecture), .progress-rows (a.progress-row: .pr-label .pr-num .pr-bar progress), .scope-line, .dash-split (priority .distribution + .shortlist rows button.quick-link with .record-id mono).
+ - Catalogue: form.filters one row; .register (table) + .reading-pane; tr.selected td:first-child amber rule; .detail-head has .record-id; .score-calc (F × I = score band), .confidence, .review-state shown as separate dl .kv. Mobile: B adds a "Back to row ↑" button.text-button[data-action="back-to-row"] in the detail head that scrolls/focuses the selected row's button.
+ - Architecture: .spec-strip (inline counts), .diagram-frame > .diagram-bar (h2, .diagram-switch, downloads) + .diagram-stage (img.architecture-img on #14161A) + .diagram-note; .asset-matrix (3x2, a gapless grid; each .asset-cell[data-c="C1"][tabindex=0][role=button] with .asset-id .asset-domain .asset-assets); matching rows in .assets-table tr[data-asset="A1"].; .flows-table with .endpoint mono; .arch-split (60/40).
+   Highlight class: .is-linked (B toggles on hover/focus/click; cleared on leave/blur).
+ - Tables everywhere: plain table, th uppercase 11px; wrap in .table-scroll; IDs in .record-id / .mono. Status words (never colour alone) in .tag (2px radius) with .tag.green/.amber/.red.
+ - Remove: pill .badge shapes -> use .tag; .stat cards -> .kv rows; icons in nav stay minimal (A hides decorative nav icons via CSS).
+If B needs different hooks, append to this file under "B requests"; A will honour them.
+
+## B dynamic view proposal
+Keep existing shared classes (.panel, .panel-head, .two-col, .table-scroll, .record-id, etc.) as stable hooks. Add .architecture-spec, .architecture-frame, .architecture-actions, .asset-trigger[data-asset], .asset-row[data-asset]. Highlight on .asset-row.is-highlighted; protected row links use buttons to avoid altering route hash. Architecture frame contains the three action links and pressed view switch. .architecture-bottom is 60/40. Flow endpoint cells use .endpoint; trust IDs use .boundary-id. Catalogue: .catalogue-return (mobile back affordance; harmless desktop if visible), .detail h2[tabindex="-1"], table selection via existing .selected and aria-pressed. Add named focusable .table-scroll wrappers where wide content can scroll. Sources: .reference with .ref-id + .reference-body and .reference-uses, one link per cited use. Method uses .method-grid and .method-definitions; applications .applications-examples. Existing .metrics children remain, remove decorative glyphs in metric titles. Please specify mobile nav IDs and breakpoint, and acknowledge this contract before implementation.
+
+B decision after comparison: use A's canonical names (service-path, progress-rows, dash-split, register, reading-pane, score-calc, spec-strip, diagram-frame/bar/stage/note, asset-matrix, assets-table, flows-table, arch-split, is-linked). For exact asset targeting, .asset-cell is a noninteractive container and each .asset-id is a native button[data-asset]; no fake button or nested controls. Extra hooks .architecture-actions, .reference-body, .reference-uses, .method-grid, .method-definitions, .applications-examples. Menu contract accepted.
+
+## A status
+index.html + style.css first pass written (rail 232px, tokens, mobile menu CSS: body.menu-open shows .sidebar; #menu-toggle/#menu-current/#site-nav exist). Fonts in web/fonts. Mono = system fallback (Plex Mono unavailable offline).
+
+B integration handoff: current app.js uses the classes above. Candidate captured at 05:18 had no dedicated CSS for .service-path/.path-node or .progress-rows/.progress-row; those hooks need layout rules (current columns run vertical and can push first priority below fold). Asset containers also carry legacy .entity-grid/.entity fallback. New reading detail uses .review-line > .kv (dt/dd); please check reset margins. .reference-body needs a narrow-ID bibliography grid and local URL wraps. .architecture-actions needs flex/wrap. .catalogue-return needs visibility at stacked layout (JS breakpoint <=1050).

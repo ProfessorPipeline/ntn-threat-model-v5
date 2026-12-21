@@ -1,0 +1,722 @@
+[
+  {
+    "entity": "C1",
+    "stride": "Spoofing",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-01"
+    ],
+    "reason": "Device setup can accept misleading network identity information before authentication.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C1",
+    "stride": "Tampering",
+    "suggested_outcome": "No separate threat",
+    "threat_ids": [],
+    "reason": "Device firmware and local applications are outside S1. This case assumes integrity checks on established sessions.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C1",
+    "stride": "Repudiation",
+    "suggested_outcome": "No separate threat",
+    "threat_ids": [],
+    "reason": "The device performs no audited administration action. User authorship disputes fall outside the service model.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C1",
+    "stride": "Information Disclosure",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-03"
+    ],
+    "reason": "Traffic patterns associated with the rural device may be visible on the service link.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C1",
+    "stride": "Denial of Service",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-06"
+    ],
+    "reason": "Interference can prevent the device from using the shared service.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C1",
+    "stride": "Elevation of Privilege",
+    "suggested_outcome": "No separate threat",
+    "threat_ids": [],
+    "reason": "Local application privileges and the device operating system are outside the access model.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C2",
+    "stride": "Spoofing",
+    "suggested_outcome": "No separate threat",
+    "threat_ids": [],
+    "reason": "The transparent relay makes no identity decision. C1 handles the early signal in T-01.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C2",
+    "stride": "Tampering",
+    "suggested_outcome": "No separate threat",
+    "threat_ids": [],
+    "reason": "The relay forwards signals without editing user traffic. Payload control and onboard processing are outside scope.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C2",
+    "stride": "Repudiation",
+    "suggested_outcome": "No separate threat",
+    "threat_ids": [],
+    "reason": "The relay records no user decisions or administration actions in S1.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C2",
+    "stride": "Information Disclosure",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-03"
+    ],
+    "reason": "The satellite carries a radio signal whose patterns may be visible on both hops.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C2",
+    "stride": "Denial of Service",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-06"
+    ],
+    "reason": "A disruption of the service hop can make the relay path unavailable to nearby users.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C2",
+    "stride": "Elevation of Privilege",
+    "suggested_outcome": "No separate threat",
+    "threat_ids": [],
+    "reason": "The relay has no S1 management roles. Satellite command functions are excluded.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C3",
+    "stride": "Spoofing",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-07"
+    ],
+    "reason": "The gateway may accept an outsider as an administrator.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C3",
+    "stride": "Tampering",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-02"
+    ],
+    "reason": "An unauthorized management write can change the gateway configuration.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C3",
+    "stride": "Repudiation",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-05"
+    ],
+    "reason": "Gaps in the C6 change log can prevent attribution of gateway changes.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C3",
+    "stride": "Information Disclosure",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-03",
+      "T-09"
+    ],
+    "reason": "Radio metadata reaches the gateway and sensitive management traffic terminates there.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C3",
+    "stride": "Denial of Service",
+    "suggested_outcome": "No separate threat",
+    "threat_ids": [],
+    "reason": "No separate gateway overload is defined. The service radio and core bottlenecks are covered elsewhere.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C3",
+    "stride": "Elevation of Privilege",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-08"
+    ],
+    "reason": "A missing permission check could let a limited account change gateway settings.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C4",
+    "stride": "Spoofing",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-07"
+    ],
+    "reason": "The ground base station may accept a stolen administration identity.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C4",
+    "stride": "Tampering",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-02",
+      "T-10"
+    ],
+    "reason": "Ground configuration and traffic on the core-facing path both depend on integrity at the base station.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C4",
+    "stride": "Repudiation",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-05"
+    ],
+    "reason": "Lost change records at C6 can leave base station changes unattributed.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C4",
+    "stride": "Information Disclosure",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-09"
+    ],
+    "reason": "The base station receives configuration over the management channel.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C4",
+    "stride": "Denial of Service",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-04"
+    ],
+    "reason": "The shared core connection can lose capacity for traffic from the base station.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C4",
+    "stride": "Elevation of Privilege",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-08"
+    ],
+    "reason": "A limited role may gain permission to change protected base station settings.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C5",
+    "stride": "Spoofing",
+    "suggested_outcome": "No separate threat",
+    "threat_ids": [],
+    "reason": "Core peers are assumed to authenticate each other. No separate peer identity failure is modeled.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C5",
+    "stride": "Tampering",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-10"
+    ],
+    "reason": "Altered N3 traffic may reach the core when transport integrity fails.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C5",
+    "stride": "Repudiation",
+    "suggested_outcome": "No separate threat",
+    "threat_ids": [],
+    "reason": "Core billing, audit records and dispute handling are outside the selected interfaces.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C5",
+    "stride": "Information Disclosure",
+    "suggested_outcome": "No separate threat",
+    "threat_ids": [],
+    "reason": "No core-side disclosure is assumed. The selected N3 failure concerns alteration of traffic.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C5",
+    "stride": "Denial of Service",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-04"
+    ],
+    "reason": "Admitted traffic can exhaust capacity at the selected core interfaces.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C5",
+    "stride": "Elevation of Privilege",
+    "suggested_outcome": "No separate threat",
+    "threat_ids": [],
+    "reason": "Core administration and internal roles are outside the N2 and N3 interface model.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C6",
+    "stride": "Spoofing",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-07"
+    ],
+    "reason": "A stolen privileged identity can be used at the administration endpoint.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C6",
+    "stride": "Tampering",
+    "suggested_outcome": "No separate threat",
+    "threat_ids": [],
+    "reason": "Local audit loss is assessed under repudiation. No independent change to C6 software or settings is assumed.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C6",
+    "stride": "Repudiation",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-05"
+    ],
+    "reason": "The local log may be the only way to attribute an administration action.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C6",
+    "stride": "Information Disclosure",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-09"
+    ],
+    "reason": "The endpoint sends sensitive management data over F5.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C6",
+    "stride": "Denial of Service",
+    "suggested_outcome": "No separate threat",
+    "threat_ids": [],
+    "reason": "The model includes no separate resource or availability failure at the administration endpoint.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "C6",
+    "stride": "Elevation of Privilege",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-08"
+    ],
+    "reason": "A limited administrator may gain rights outside the assigned role.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F1",
+    "stride": "Spoofing",
+    "suggested_outcome": "N/A",
+    "threat_ids": [],
+    "reason": "The device checks network identity. The service radio carries the signals.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F1",
+    "stride": "Tampering",
+    "suggested_outcome": "No separate threat",
+    "threat_ids": [],
+    "reason": "No independent payload alteration is assumed. The early identity case belongs to C1 and established sessions assume integrity protection.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F1",
+    "stride": "Repudiation",
+    "suggested_outcome": "N/A",
+    "threat_ids": [],
+    "reason": "The radio hop keeps no action history. Accountability belongs to the endpoints.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F1",
+    "stride": "Information Disclosure",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-03"
+    ],
+    "reason": "The service radio may reveal traffic patterns despite ciphering.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F1",
+    "stride": "Denial of Service",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-06"
+    ],
+    "reason": "Interference may interrupt service for nearby devices.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F1",
+    "stride": "Elevation of Privilege",
+    "suggested_outcome": "N/A",
+    "threat_ids": [],
+    "reason": "The service radio grants no roles or permissions. Endpoint software makes those decisions.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F2",
+    "stride": "Spoofing",
+    "suggested_outcome": "N/A",
+    "threat_ids": [],
+    "reason": "The feeder hop forwards signals. It does not authenticate a subscriber or network peer.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F2",
+    "stride": "Tampering",
+    "suggested_outcome": "No separate threat",
+    "threat_ids": [],
+    "reason": "The feeder carries the same protected traffic as F1. No separate feeder integrity failure is assumed.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F2",
+    "stride": "Repudiation",
+    "suggested_outcome": "N/A",
+    "threat_ids": [],
+    "reason": "The feeder carries no independent audit history. Endpoints own the records.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F2",
+    "stride": "Information Disclosure",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-03"
+    ],
+    "reason": "The relayed signal may reveal traffic patterns on the gateway side.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F2",
+    "stride": "Denial of Service",
+    "suggested_outcome": "No separate threat",
+    "threat_ids": [],
+    "reason": "Only the service hop is assumed to experience interference. No separate feeder outage is specified.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F2",
+    "stride": "Elevation of Privilege",
+    "suggested_outcome": "N/A",
+    "threat_ids": [],
+    "reason": "The feeder link enforces no privileges. Gateway permissions belong to C3.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F3",
+    "stride": "Spoofing",
+    "suggested_outcome": "N/A",
+    "threat_ids": [],
+    "reason": "The gateway and base station establish peer identity within the ground domain.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F3",
+    "stride": "Tampering",
+    "suggested_outcome": "No separate threat",
+    "threat_ids": [],
+    "reason": "T-02 affects ground transport through a configuration change. No alteration of F3 traffic in transit is assumed.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F3",
+    "stride": "Repudiation",
+    "suggested_outcome": "N/A",
+    "threat_ids": [],
+    "reason": "The transport link keeps no record of who approved a change. C6 holds the change history.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F3",
+    "stride": "Information Disclosure",
+    "suggested_outcome": "No separate threat",
+    "threat_ids": [],
+    "reason": "No observer or confidentiality failure is specified inside this ground segment.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F3",
+    "stride": "Denial of Service",
+    "suggested_outcome": "No separate threat",
+    "threat_ids": [],
+    "reason": "The modeled capacity limit is on F4. No separate C3 to C4 bottleneck is assumed.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F3",
+    "stride": "Elevation of Privilege",
+    "suggested_outcome": "N/A",
+    "threat_ids": [],
+    "reason": "The ground endpoints enforce permissions. The connection has no role assignments.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F4",
+    "stride": "Spoofing",
+    "suggested_outcome": "N/A",
+    "threat_ids": [],
+    "reason": "The base station and core validate their peers. N2 and N3 carry the exchanges.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F4",
+    "stride": "Tampering",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-10"
+    ],
+    "reason": "The selected N3 integrity failure can allow altered user traffic to reach the core.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F4",
+    "stride": "Repudiation",
+    "suggested_outcome": "N/A",
+    "threat_ids": [],
+    "reason": "The core connection stores no audit history. Any action records belong to its endpoints.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F4",
+    "stride": "Information Disclosure",
+    "suggested_outcome": "No separate threat",
+    "threat_ids": [],
+    "reason": "The N3 scenario assumes a loss of integrity only. No plaintext exposure is specified.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F4",
+    "stride": "Denial of Service",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-04"
+    ],
+    "reason": "Admitted traffic can exhaust capacity on the core-facing connection.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F4",
+    "stride": "Elevation of Privilege",
+    "suggested_outcome": "N/A",
+    "threat_ids": [],
+    "reason": "The core and base station enforce their own permissions. The path grants no rights.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F5",
+    "stride": "Spoofing",
+    "suggested_outcome": "N/A",
+    "threat_ids": [],
+    "reason": "Administration identities are checked at C3, C4 and C6. F5 only transports the exchange.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F5",
+    "stride": "Tampering",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-02"
+    ],
+    "reason": "The configuration change travels over F5. The issue is the unauthorized write conveyed by the channel, not a change to packets in transit.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F5",
+    "stride": "Repudiation",
+    "suggested_outcome": "N/A",
+    "threat_ids": [],
+    "reason": "C6 stores the change history for C3 and C4. The management channel does not attest who acted.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F5",
+    "stride": "Information Disclosure",
+    "suggested_outcome": "Linked",
+    "threat_ids": [
+      "T-09"
+    ],
+    "reason": "Failed channel protection can expose configuration or credentials in transit.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F5",
+    "stride": "Denial of Service",
+    "suggested_outcome": "No separate threat",
+    "threat_ids": [],
+    "reason": "No loss of the administration channel itself is assumed. A service disruption after a change is a separate effect.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  },
+  {
+    "entity": "F5",
+    "stride": "Elevation of Privilege",
+    "suggested_outcome": "N/A",
+    "threat_ids": [],
+    "reason": "C3 and C4 enforce the rights of accounts used at C6. The management path grants no privileges.",
+    "student_review_status": "Pending",
+    "reviewer": "",
+    "review_date": ""
+  }
+]

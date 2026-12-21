@@ -1,0 +1,11 @@
+services:
+  ntn:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ntn-data:/app/data
+      - ./data/seed.json:/app/data/seed.json:ro
+    restart: unless-stopped
+volumes:
+  ntn-data:
